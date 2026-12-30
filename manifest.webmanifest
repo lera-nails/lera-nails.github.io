@@ -1,0 +1,11 @@
+{
+  "name": "Lera Nails",
+  "short_name": "Lera Nails",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDF4F1",
+  "theme_color": "#FDF2F4",
+  "icons": [{ "src": "./icon.png", "sizes": "512x512", "type": "image/png" }]
+}
