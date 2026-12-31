@@ -19,6 +19,7 @@
     'Сегодня всё получится ✨': 'Bugün her şey yolunda gidecek ✨', 'Лера, ты создаёшь красоту 🌷': 'Lera, güzellik yaratıyorsun 🌷',
     'Хорошего дня и приятных клиентов 🌿': 'İyi günler, güzel müşteriler 🌿', 'Не забудь про чай и отдых ☕': 'Çay ve mola vermeyi unutma ☕',
     'Улыбнись — ты умница 💗': 'Gülümse, harikasın 💗', 'Твои работы радуют людей 🌺': 'İşlerin insanları mutlu ediyor 🌺',
+    'Не забудь попить водички 💧': 'Su içmeyi unutma 💧', 'Кадир сейчас думает о тебе 💭': 'Kadir şu an seni düşünüyor 💭', 'Да, сегодня ты выглядишь потрясающе 😍': 'Evet, bugün harika görünüyorsun 😍', 'Кадир — счастливчик 😎': 'Kadir şanslı bir adam 😎', 'И тебе с Кадиром тоже повезло 😄': 'Sen de Kadir’le şanslısın 😄', 'Кадир уже соскучился 🥺': 'Kadir seni şimdiden özledi 🥺', 'Кто тут самая красивая? Ты! 👑': 'Buranın en güzeli kim? Sen! 👑', 'Дыши глубже, всё под контролем 🧘‍♀️': 'Derin nefes al, her şey kontrol altında 🧘‍♀️', 'Обнимашки от Кадира 🤗': 'Kadir’den kocaman sarılma 🤗', 'Что, уже пора сделать перерыв? 👀': 'Ne, mola zamanı geldi mi? 👀',
     // Takvim
     'Месяц': 'Ay', 'День': 'Gün', 'Неделя': 'Hafta', 'Сегодня': 'Bugün', 'Записей нет': 'Randevu yok', 'Ожидается': 'Beklenen',
     'Следующий клиент': 'Sıradaki müşteri', 'Портфолио': 'Portfolyo', 'Шаблоны': 'Şablonlar', 'День закрыт': 'Gün kapalı', 'Закрыть день': 'Günü kapat',

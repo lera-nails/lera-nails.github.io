@@ -30,6 +30,13 @@ tailwind.config = { theme: { extend: {
   .noscroll::-webkit-scrollbar { display: none; }
   input[type=date], input[type=time] { -webkit-appearance: none; appearance: none; min-width: 0; min-height: 50px; }
   button { touch-action: manipulation; }
+  .sticker { filter: drop-shadow(0 3px 5px rgba(120,60,80,.28)); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; animation: pop .55s cubic-bezier(.34,1.56,.64,1) both, sway 2.4s ease-in-out .55s infinite; --a: -5deg; }
+  .sticker-r { --a: 5deg; }
+  .hello-text { text-wrap: balance; animation: say .4s ease-out both; }
+  @keyframes pop { from { transform: scale(.2) rotate(-25deg); opacity: 0; } to { transform: rotate(0); opacity: 1; } }
+  @keyframes sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(var(--a)) translateY(-3px); } }
+  @keyframes say { from { transform: translateX(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .sticker, .hello-text { animation: none; } }
 </style>
 </head>
 <body>
@@ -39,11 +46,13 @@ tailwind.config = { theme: { extend: {
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="./tr.js?v=1"></script>
-<script src="./app1.js?v=1"></script>
-<script src="./app2.js?v=1"></script>
+<script src="./stickers.js?v=1"></script>
+<script src="./tr.js?v=2"></script>
+<script src="./app1.js?v=2"></script>
+<script src="./app2.js?v=2"></script>
   <script>
 document.addEventListener('click', function (e) {
+  if (e.target.closest && e.target.closest('button')) return;
   var el = e.target;
   for (var i = 0; el && i < 3; i++, el = el.parentElement) {
     if ((el.textContent || '').trim() === '@lera.nails.ist') {

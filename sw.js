@@ -1,4 +1,4 @@
-const CACHE = 'lera-nails-v1';
+const CACHE = 'lera-nails-v2';
 const CORE = [
   './', './manifest.webmanifest', './icon.png',
   'https://cdn.tailwindcss.com/3.4.16',

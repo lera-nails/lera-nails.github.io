@@ -365,7 +365,19 @@ function BellSheet() {
 const SHEETS = { appt: ApptSheet, client: ClientSheet, product: ProductSheet, cat: CatSheet, price: PriceSheet, service: ServiceSheet, settings: SettingsSheet, bell: BellSheet, photo: PhotoSheet, portfolio: PortfolioSheet, tpls: TplsSheet, tpl: TplSheet };
 const TABS = [['cal', 'Записи', 'Calendar', CalendarTab], ['cli', 'Клиенты', 'Users', ClientsTab], ['mat', 'Материалы', 'Package', MaterialsTab], ['fin', 'Финансы', 'Wallet', FinanceTab], ['sto', 'Окошки', 'Sparkles', StoryTab]];
 const merge = d => { const b = defaults(); return Object.assign(b, d, { settings: Object.assign(b.settings, d && d.settings) }); };
-const hello = HELLO[Math.floor(Math.random() * HELLO.length)];
+// Приветствие: каждые 5 секунд новое сообщение и своя наклейка
+function Hello() {
+  const [i, set] = useState(() => Math.floor(Math.random() * HELLO.length));
+  useEffect(() => {
+    const t = setTimeout(function next() { if (document.hidden) setTimeout(next, 5000); else set(x => (x + 1) % HELLO.length); }, 5000);
+    return () => clearTimeout(t);
+  }, [i]);
+  const [text, pic] = HELLO[i], src = (window.STICKERS || {})[pic];
+  return html`<div className="flex items-center gap-3 mb-5" style=${{ height: '96px' }} onClick=${() => set(x => (x + 1) % HELLO.length)}>
+    ${src ? html`<div className="w-24 h-24 shrink-0 flex items-center justify-center"><img key=${'p' + i} src=${src} alt="" draggable="false" className=${'max-w-full max-h-full sticker' + (i % 2 ? ' sticker-r' : '')} /></div>` : null}
+    <div key=${'t' + i} className="hello-text glass rounded-3xl rounded-bl-md px-4 py-3 font-medium text-stone-700 leading-snug">${text}</div>
+  </div>`;
+}
 
 function App() {
   const [data, setData] = useState(null), [tab, setTab] = useState('cal'), [stack, setStack] = useState([]), [msg, setMsg] = useState(''), [err, setErr] = useState(false), [, tick] = useState(0);
@@ -394,14 +406,15 @@ function App() {
   const ib = 'relative w-10 h-10 rounded-full bg-white/80 text-pink-500 flex items-center justify-center';
   return html`<${Ctx.Provider} value=${ctx}>
     <div className="max-w-lg mx-auto px-4" style=${{ paddingTop: 'calc(12px + env(safe-area-inset-top))', paddingBottom: 'calc(110px + env(safe-area-inset-bottom))' }}>
-      <header className="flex items-center justify-between gap-2 mb-5">
-        <div className="min-w-0"><h1 className=${H + 'text-xl truncate'}>@lera.nails.ist</h1><div className="text-sm text-stone-500">${hello}</div></div>
+      <header className="flex items-center justify-between gap-2 mb-3">
+        <div className="min-w-0"><h1 className=${H + 'text-xl truncate'}>@lera.nails.ist</h1></div>
         <div className="flex gap-2 shrink-0">
           <button aria-label="Прайс" className=${ib} onClick=${() => ctx.open('price')}><${I} n="Tag" /></button>
           <button aria-label="Уведомления" className=${ib} onClick=${() => ctx.open('bell')}><${I} n="Bell" />${count ? html`<span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center">${count}</span>` : null}</button>
           <button aria-label="Настройки" className=${ib} onClick=${() => ctx.open('settings')}><${I} n="Settings" /></button>
         </div>
       </header>
+      <${Hello} />
       <main><${Tab} /></main>
     </div>
     <nav className="glass fixed bottom-0 inset-x-0 z-30 rounded-t-3xl" style=${{ paddingBottom: 'env(safe-area-inset-bottom)' }}><div className="max-w-lg mx-auto grid grid-cols-5">
