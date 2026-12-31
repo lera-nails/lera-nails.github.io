@@ -42,5 +42,16 @@ tailwind.config = { theme: { extend: {
 <script src="./tr.js?v=1"></script>
 <script src="./app1.js?v=1"></script>
 <script src="./app2.js?v=1"></script>
+  <script>
+document.addEventListener('click', function (e) {
+  var el = e.target;
+  for (var i = 0; el && i < 3; i++, el = el.parentElement) {
+    if ((el.textContent || '').trim() === '@lera.nails.ist') {
+      window.open('https://www.instagram.com/lera.nails.ist/', '_blank');
+      return;
+    }
+  }
+});
+</script>
 </body>
 </html>
