@@ -407,7 +407,7 @@ function App() {
   return html`<${Ctx.Provider} value=${ctx}>
     <div className="max-w-lg mx-auto px-4" style=${{ paddingTop: 'calc(12px + env(safe-area-inset-top))', paddingBottom: 'calc(110px + env(safe-area-inset-bottom))' }}>
       <header className="flex items-center justify-between gap-2 mb-3">
-        <div className="min-w-0"><h1 className=${H + 'text-xl truncate'}>@lera.nails.ist</h1></div>
+        <div className="min-w-0"><h1 id="brand" className=${H + 'text-xl truncate'}>Lera Nails</h1></div>
         <div className="flex gap-2 shrink-0">
           <button aria-label="Прайс" className=${ib} onClick=${() => ctx.open('price')}><${I} n="Tag" /></button>
           <button aria-label="Уведомления" className=${ib} onClick=${() => ctx.open('bell')}><${I} n="Bell" />${count ? html`<span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center">${count}</span>` : null}</button>
