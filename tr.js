@@ -80,7 +80,7 @@
     'График записи': 'Randevu programı', 'Удалить время': 'Saati sil', 'Добавить время': 'Saat ekle', 'Цены': 'Fiyatlar', 'Цены в тысячах': 'Fiyatlar bin cinsinden',
     'Резервная копия (JSON)': 'Yedek (JSON)', 'Все данные хранятся только на этом телефоне. Сохраняйте копию в «Файлы» или iCloud.': 'Tüm veriler yalnızca bu telefonda. Yedeği Dosyalar\'a veya iCloud\'a kaydet.',
     'Создать копию': 'Yedek al', 'Восстановить': 'Geri yükle', 'Резервная копия создана': 'Yedek alındı', 'Не удалось создать копию': 'Yedek alınamadı',
-    'Заменить все текущие данные данными из копии?': 'Mevcut tüm veriler yedektekilerle değiştirilsin mi?', 'Данные восстановлены': 'Veriler geri yüklendi', 'Файл не подходит': 'Dosya uygun değil',
+    'Заменить все текущие данные данными из копии?': 'Mevcut tüm veriler yedektekilerle değiştirilsin mi?', 'Данные восстановлены': 'Veriler geri yüklendi', 'Данные добавлены': 'Veriler eklendi', 'Файл не подходит': 'Dosya uygun değil',
     // Bildirimler
     'Пора сделать резервную копию': 'Yedek alma zamanı', 'Записи на завтра': 'Yarınki randevular', 'Дни рождения': 'Doğum günleri', 'Сегодня 🎉': 'Bugün 🎉',
     'Поздравить': 'Kutla', 'Всё спокойно, новых уведомлений нет': 'Her şey yolunda, yeni bildirim yok'
@@ -103,6 +103,7 @@
     [/, через (\d+) (день|дня|дней)$/, ', $1 gün sonra'], [/^(\d+) (день|дня|дней)$/, '$1 gün'],
     [/^ · запись (?=\d)/, ' · randevu '], [/^В сторис: /, 'Story\'de: '],
     [/^Доп\. услуга, /, 'Ek işlem, '], [/^Чаевые, /, 'Bahşiş, '], [/^Цена, /, 'Fiyat, '], [/тыс\. ₫$/, 'bin ₫'],
+    [/^Добавить клиентов: (\d+), записей: (\d+)\? Текущие данные останутся\.$/, 'Müşteri: $1, randevu: $2 eklensin mi? Mevcut veriler kalır.'],
     [/^Пересекается с записью: (.*), (\d\d:\d\d)\. Всё равно сохранить\?$/, 'Şu randevuyla çakışıyor: $1, $2. Yine de kaydedilsin mi?']
   ];
   const has = k => Object.prototype.hasOwnProperty.call(D, k);

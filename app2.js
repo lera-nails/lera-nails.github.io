@@ -331,6 +331,14 @@ function SettingsSheet() {
     try {
       const j = JSON.parse(await f.text());
       if (j.app !== 'lera-nails' || !j.data || !Array.isArray(j.data.appts)) throw new Error('format');
+      if (j.merge) {
+        // импорт из Dikidi: только добавляет то, чего ещё нет
+        const miss = (have, add) => { const ids = new Set(have.map(x => x.id)); return (add || []).filter(x => !ids.has(x.id)); };
+        const nc = miss(data.clients, j.data.clients).length, na = miss(data.appts, j.data.appts).length;
+        if (!confirm('Добавить клиентов: ' + nc + ', записей: ' + na + '? Текущие данные останутся.')) return;
+        update(d => { d.clients = d.clients.concat(miss(d.clients, j.data.clients)); d.appts = d.appts.concat(miss(d.appts, j.data.appts)); });
+        toast('Данные добавлены'); return;
+      }
       if (!confirm('Заменить все текущие данные данными из копии?')) return;
       await tx('photos', 'readwrite', st => { st.clear(); Object.keys(j.photos || {}).forEach(k => st.put(j.photos[k], k)); });
       Object.keys(photoCache).forEach(k => delete photoCache[k]);
